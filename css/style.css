@@ -686,6 +686,20 @@ a {
   }
 }
 
+@media only screen and (1200px < width <= 1365px) {
+  .land_kley_advantages__title {
+    font-size: 46px;
+  }
+
+  .land_kley_products__title {
+    font-size: 56px;
+  }
+
+  .land_kley_product__description {
+    font-size: 20px;
+  }
+}
+
 @media (width > 1200px) {
   .land_kley_product:not(.land_kley_product--beige) .land_kley_product__materials {
     container-type: inline-size;
