@@ -11,7 +11,8 @@ body {
   margin: 0;
   background: #272d3b;
   color: #fff;
-  font: 16px/1.35 "Proxima Nova", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.35;
 }
 
 body:has(.land_kley_product-popup[open]) {
@@ -889,7 +890,7 @@ a {
   }
 
   .land_kley_advantages__divider {
-    display: none;
+    background: url("../images/burger-open-glow.svg") center / 110% 23px no-repeat;
   }
 
   .land_kley_advantages__title {
@@ -1157,6 +1158,28 @@ a {
 
   .land_kley_product-popup__content::-webkit-scrollbar-thumb {
     background: rgb(237 237 237 / 27%);
+  }
+}
+
+@media (width < 400px) {
+  .land_kley_advantages {
+    display: grid;
+    padding-bottom: 0;
+  }
+
+  .land_kley_advantages .land_kley_container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .land_kley_advantages__list {
+    flex: 1;
+    align-content: start;
+    padding-bottom: 62px;
+  }
+
+  .land_kley_advantages__list::before {
+    bottom: 0;
   }
 }
 
