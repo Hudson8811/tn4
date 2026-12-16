@@ -62,6 +62,13 @@ a {
   margin-inline: auto;
 }
 
+@media only screen and (1200px < width <= 1365px) {
+  .land_kley_container {
+    width: 100%;
+    max-width: 1170px;
+  }
+}
+
 .land_kley_buy-link {
   display: inline-flex;
   min-height: 41px;
@@ -80,8 +87,19 @@ a {
 
 .land_kley_hero {
   position: relative;
-  min-height: max(685px, calc(100vw * 685 / 1440));
-  background: #272d3b url("../images/hero.jpg") center top / cover no-repeat;
+  background: #272d3b url("../images/hero.jpg") center top / auto 100% no-repeat;
+}
+
+@media (width > 1200px) {
+  .land_kley_hero {
+    height: 685px;
+  }
+}
+
+@media (width > 1440px) {
+  .land_kley_hero {
+    background-image: url("../images/hero-wide.webp");
+  }
 }
 
 .land_kley_site-header {
@@ -430,16 +448,17 @@ a {
 }
 
 .land_kley_promo {
-  aspect-ratio: 16 / 9;
-  background: #9a9eaa;
+  background: #436084;
 }
 
 .land_kley_promo__video {
   display: block;
   width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
   height: auto;
   aspect-ratio: 16 / 9;
-  background: #111820;
+  background: #436084;
   object-fit: contain;
 }
 
@@ -667,7 +686,7 @@ a {
   }
 }
 
-@media (width > 1250px) {
+@media (width > 1200px) {
   .land_kley_product:not(.land_kley_product--beige) .land_kley_product__materials {
     container-type: inline-size;
     --materials-width: min(376px, calc((100cqw - 60px) * 1.4));
@@ -695,7 +714,7 @@ a {
   }
 }
 
-@media (min-width: 901px) and (max-width: 1250px) {
+@media (min-width: 901px) and (max-width: 1200px) {
   .land_kley_hero__title {
     max-width: 520px;
     font-size: 48px;
@@ -819,8 +838,9 @@ a {
 
   .land_kley_hero::before {
     top: 0;
-    height: 361px;
-    background: #272d3b url("../images/hero.jpg") 95.3% top / auto 361px no-repeat;
+    height: var(--land_kley_hero-image-height, 361px);
+    /* Центр трёх картриджей на исходном фото смещён вправо на 345px. */
+    background: #272d3b url("../images/hero-wide.webp") calc(50% + 15px - var(--land_kley_hero-image-height, 361px) * 345 / 685) top / auto 100% no-repeat;
   }
 
   .land_kley_hero::after {
@@ -1002,7 +1022,7 @@ a {
   .land_kley_products::before {
     position: absolute;
     top: 0;
-    left: 45px;
+    left: calc(45px + max(0px, (100% - 430px) / 2));
     width: 1px;
     height: 78px;
     background: url("../images/product-line-mobile.svg") center / 100% 100% no-repeat;
@@ -1010,8 +1030,8 @@ a {
   }
 
   .land_kley_products .land_kley_container {
-    max-width: 390px;
-    padding-inline: 39px 36px;
+    max-width: 430px;
+    padding-inline: 45px 30px;
   }
 
   .land_kley_products__title {
@@ -1057,7 +1077,7 @@ a {
 
   .land_kley_product__materials {
     top: 175px;
-    right: -36px;
+    right: -30px;
     left: 67px;
     height: 130px;
   }
@@ -1203,7 +1223,20 @@ a {
   }
 }
 
-@media (width < 400px) {
+@media (width < 450px) {
+  .land_kley_products__list {
+    max-width: 315px;
+  }
+
+  .land_kley_hero__content {
+    max-width: 430px;
+    padding-inline: 65px 15px;
+  }
+
+  .land_kley_hero__description {
+    margin-left: 0;
+  }
+
   .land_kley_advantages {
     display: grid;
     padding-bottom: 0;
@@ -1225,7 +1258,7 @@ a {
   }
 }
 
-@media (min-width: 400px) and (max-width: 900px) {
+@media (min-width: 450px) and (max-width: 900px) {
   .land_kley_container {
     max-width: none;
     padding-inline: clamp(24px, 4vw, 36px);
@@ -1250,11 +1283,6 @@ a {
   .land_kley_hero {
     --land_kley_hero-image-height: clamp(361px, calc(250px + 27.75vw), 500px);
     min-height: 686px;
-  }
-
-  .land_kley_hero::before {
-    height: var(--land_kley_hero-image-height);
-    background-size: auto var(--land_kley_hero-image-height);
   }
 
   .land_kley_hero::after {
@@ -1401,7 +1429,7 @@ a {
     display: grid;
     min-height: 600px;
     grid-template-rows: auto 1fr;
-    background: #272d3b url("../images/hero.jpg") 65% top / cover no-repeat;
+    background: #272d3b url("../images/hero.jpg") center top / auto 100% no-repeat;
   }
 
   .land_kley_hero::before,
@@ -1443,11 +1471,10 @@ a {
   }
 }
 
-@media (min-width: 700px) and (max-width: 1250px) {
+@media (min-width: 700px) and (max-width: 1200px) {
   .land_kley_hero {
     min-height: calc(100vw * 685 / 1440);
     background-position: center top;
-    background-size: 100% auto;
     background-repeat: no-repeat;
   }
 
@@ -1475,6 +1502,27 @@ a {
   }
 }
 
+@media (max-width: 350px) {
+  .land_kley_product__specs {
+    grid-template-columns: 78px auto;
+    column-gap: 6px;
+    margin-left: 12px;
+  }
+
+  .land_kley_product__specs strong {
+    font-size: 20px;
+  }
+
+  .land_kley_product__materials p {
+    font-size: 9px;
+  }
+
+  .land_kley_product--white .land_kley_product__materials-list {
+    margin-left: 54px;
+    width: 165px;
+  }
+}
+
 @media (max-width: 370px) {
   .land_kley_site-header {
     padding-inline: 27px;
@@ -1485,15 +1533,17 @@ a {
   }
 
   .land_kley_products .land_kley_container {
-    padding-inline: 22px;
+    padding-right: 5px;
   }
 
   .land_kley_product__materials {
-    right: -22px;
+    right: -5px;
   }
 
   .land_kley_product__materials-list {
     width: 179px;
+    max-width: calc(100% - 45px);
+    font-size: min(7px, 2vw);
   }
 
   .land_kley_product-popup__layout {
@@ -1541,7 +1591,7 @@ a {
   }
 }
 
-@media (min-width: 901px) and (max-width: 1250px) {
+@media (min-width: 901px) and (max-width: 1200px) {
   .land_kley_site-header--fixed .land_kley_site-header__logo {
     font-size: 14px;
   }
