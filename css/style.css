@@ -1201,7 +1201,7 @@ a {
   .land_kley_site-header__nav {
     right: clamp(24px, 4vw, 36px);
     left: auto;
-    width: min(360px, calc(100% - 48px));
+    width: min(355px, calc(100% - 48px));
     background-size: 100% 100%;
   }
 
@@ -1485,16 +1485,18 @@ a {
   transform: translateY(0);
 }
 
-.land_kley_site-header--fixed .land_kley_site-header__nav {
-  gap: clamp(12px, 1.6vw, 28px);
-}
+@media (min-width: 901px) {
+  .land_kley_site-header--fixed .land_kley_site-header__nav {
+    gap: clamp(12px, 1.6vw, 28px);
+  }
 
-.land_kley_site-header--fixed .land_kley_site-header__buy {
-  display: inline-flex;
-  flex-shrink: 0;
-  padding-inline: 16px;
-  font-size: 14px;
-  white-space: nowrap;
+  .land_kley_site-header--fixed .land_kley_site-header__buy {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding-inline: 16px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
 }
 
 @media (min-width: 901px) and (max-width: 1250px) {
