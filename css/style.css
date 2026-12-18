@@ -700,16 +700,20 @@ a {
     background-image: url("../images/hero-wide.webp");
   }
 
-  .land_kley_advantages__title {
-    font-size: 46px;
-  }
-
-  .land_kley_products__title {
-    font-size: 56px;
-  }
-
   .land_kley_product__description {
     font-size: 20px;
+  }
+}
+
+@media (1200px < width < 1440px) {
+  .land_kley_hero__title,
+  .land_kley_products__title {
+    font-size: 4.1vw;
+  }
+
+  .land_kley_advantages__title {
+    font-size: min(3.4vw, 45px);
+    line-height: 1.2;
   }
 }
 
