@@ -64,7 +64,7 @@ a {
 
 @media only screen and (1200px < width <= 1365px) {
   .land_kley_container {
-    width: 100%;
+    width: 90%;
     max-width: 1170px;
   }
 }
@@ -368,6 +368,10 @@ a {
 }
 
 .land_kley_product__materials {
+  --cube-image: 376px;
+  --cube-offset: 0px;
+  --cube-start: 0.147;
+  --cube-span: 0.69;
   position: absolute;
   top: 251px;
   right: 0;
@@ -400,19 +404,22 @@ a {
 
 .land_kley_product__materials-list {
   position: relative;
-  display: flex;
-  width: 258px;
-  justify-content: space-between;
-  margin: 60px 0 0 53px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: calc(var(--cube-image) * var(--cube-span));
+  text-align: center;
+  hyphens: manual;
+  margin: 60px 0 0 calc(var(--cube-offset) + var(--cube-image) * var(--cube-start));
   padding: 0;
-  font-size: 10px;
+  font-size: calc(var(--cube-image) * 0.0235);
   line-height: 11px;
   list-style: none;
 }
 
-.land_kley_product--white .land_kley_product__materials-list {
-  width: 225px;
-  margin-left: 80px;
+.land_kley_product--white .land_kley_product__materials {
+  --cube-start: 0.199;
+  --cube-span: 0.577;
 }
 
 .land_kley_product--beige .land_kley_product__materials-picture {
@@ -427,9 +434,10 @@ a {
   left: -84px;
 }
 
-.land_kley_product--beige .land_kley_product__materials-list {
-  width: 165px;
-  margin-left: 83px;
+.land_kley_product--beige .land_kley_product__materials {
+  --cube-start: 0.263;
+  --cube-span: 0.456;
+  --cube-offset: -19px;
 }
 
 .land_kley_product__open {
@@ -703,28 +711,22 @@ a {
 @media (width > 1200px) {
   .land_kley_product:not(.land_kley_product--beige) .land_kley_product__materials {
     container-type: inline-size;
-    --materials-width: min(376px, calc((100cqw - 60px) * 1.4));
+    --cube-image: min(376px, calc((100cqw - 60px) * 1.4));
+    --cube-offset: calc(60px - var(--cube-image) * 0.154);
   }
 
   .land_kley_product:not(.land_kley_product--beige) .land_kley_product__materials-picture img {
     top: 63px;
     left: 60px;
-    width: var(--materials-width);
+    width: var(--cube-image);
     height: auto;
     transform: translate(-15.4%, -36%);
   }
 
   .land_kley_product:not(.land_kley_product--beige) .land_kley_product__materials-list {
     position: absolute;
-    top: calc(70px + var(--materials-width) * 0.12);
-    width: calc(var(--materials-width) * 0.69);
-    margin: 0 0 0 57px;
-    font-size: calc(var(--materials-width) * 0.026);
-  }
-
-  .land_kley_product.land_kley_product--white .land_kley_product__materials-list {
-    width: calc(var(--materials-width) * 0.6);
-    margin-left: calc(57px + var(--materials-width) * 0.05);
+    top: calc(70px + var(--cube-image) * 0.12);
+    margin-top: 0;
   }
 }
 
@@ -774,6 +776,11 @@ a {
   .land_kley_product__materials {
     left: 0;
     container-type: inline-size;
+    --cube-image: 126cqw;
+  }
+
+  .land_kley_product .land_kley_product__materials {
+    --cube-offset: -12cqw;
   }
 
   .land_kley_product--beige .land_kley_product__materials-picture {
@@ -799,24 +806,7 @@ a {
   .land_kley_product__materials-list {
     position: absolute;
     top: calc(72px + 15cqw);
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 1fr;
-    width: 87%;
-    margin: 0 0 0 6.5%;
-    font-size: 2.8cqw;
-    text-align: center;
-  }
-
-  .land_kley_product--white .land_kley_product__materials-list {
-    width: 73%;
-    margin-left: 13%;
-    font-size: 2.4cqw;
-  }
-
-  .land_kley_product--beige .land_kley_product__materials-list {
-    width: 58%;
-    margin-left: 21%;
+    margin-top: 0;
   }
 
   .land_kley_product-popup__layout {
@@ -982,7 +972,7 @@ a {
     left: 21px;
     width: 1px;
     height: auto;
-    background: url("../images/advantage-line.svg") center / 100% 100% no-repeat;
+    background: #fff;
   }
 
   .land_kley_advantages__item {
@@ -1037,7 +1027,7 @@ a {
     left: 45px;
     width: 1px;
     height: 78px;
-    background: url("../images/product-line-mobile.svg") center / 100% 100% no-repeat;
+    background: #fff;
     content: "";
   }
 
@@ -1088,6 +1078,8 @@ a {
 
   .land_kley_product__materials {
     top: 175px;
+    container-type: inline-size;
+    --cube-image: min(288px, 116cqw);
     right: -30px;
     left: 67px;
     height: 130px;
@@ -1098,12 +1090,11 @@ a {
   }
 
   .land_kley_product__materials-picture img {
-    width: 288px;
+    width: var(--cube-image);
     height: auto;
   }
 
   .land_kley_product:not(.land_kley_product--beige) .land_kley_product__materials-picture img {
-    max-width: 116%;
     top: 47px;
     transform: translateY(-36%);
   }
@@ -1118,15 +1109,13 @@ a {
   }
 
   .land_kley_product__materials-list {
-    width: 192px;
-    margin: 49px 0 0 45px;
-    font-size: 7px;
+    margin-top: 49px;
     line-height: 8px;
   }
 
-  .land_kley_product--white .land_kley_product__materials-list {
-    width: 174px;
-    margin-left: 62px;
+  .land_kley_product--beige .land_kley_product__materials {
+    --cube-image: 288px;
+    --cube-offset: -36px;
   }
 
   .land_kley_product--beige .land_kley_product__materials-picture {
@@ -1139,11 +1128,6 @@ a {
   .land_kley_product--beige .land_kley_product__materials-picture img {
     top: -43px;
     left: -66px;
-  }
-
-  .land_kley_product--beige .land_kley_product__materials-list {
-    width: 124px;
-    margin: 49px 0 0 43px;
   }
 
   .land_kley_product__open {
@@ -1235,6 +1219,11 @@ a {
 }
 
 @media (max-width: 600px) {
+  .land_kley_product-popup__content {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
   .land_kley_products__list {
     max-width: 315px;
   }
@@ -1514,11 +1503,6 @@ a {
     left: 40px;
   }
 
-  .land_kley_product__materials-list,
-  .land_kley_product--white .land_kley_product__materials-list {
-    max-width: calc(100% - 60px);
-    font-size: 6px;
-  }
 }
 
 @media (600px < width <= 1100px) {
@@ -1584,10 +1568,6 @@ a {
     font-size: 9px;
   }
 
-  .land_kley_product--white .land_kley_product__materials-list {
-    margin-left: 54px;
-    width: 165px;
-  }
 }
 
 @media (max-width: 370px) {
@@ -1605,12 +1585,6 @@ a {
 
   .land_kley_product__materials {
     right: -5px;
-  }
-
-  .land_kley_product__materials-list {
-    width: 179px;
-    max-width: calc(100% - 45px);
-    font-size: min(7px, 2vw);
   }
 
   .land_kley_product-popup__layout {
