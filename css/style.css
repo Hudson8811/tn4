@@ -695,6 +695,11 @@ a {
 }
 
 @media only screen and (1200px < width <= 1365px) {
+  .land_kley_hero {
+    height: 615px;
+    background-image: url("../images/hero-wide.webp");
+  }
+
   .land_kley_advantages__title {
     font-size: 46px;
   }
