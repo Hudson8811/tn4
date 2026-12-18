@@ -1237,8 +1237,9 @@ a {
     font-size: min(32px, calc((100vw - 107px) / 8.8));
   }
 
+  .land_kley_advantages__title,
   .land_kley_advantages__item p {
-    max-width: none;
+    max-width: 284px;
   }
 
   .land_kley_hero__buy {
