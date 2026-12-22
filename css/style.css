@@ -2067,6 +2067,113 @@ a {
   }
 }
 
+@media (min-width: 568px) and (max-width: 1024px) and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  .land_kley_hero {
+    display: grid;
+    min-height: 47.57vw;
+    grid-template-rows: auto 1fr;
+    background: #272d3b url("../images/hero.jpg") center top / cover no-repeat;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  .land_kley_hero::before,
+  .land_kley_hero::after {
+    content: none;
+  }
+
+  .land_kley_site-header,
+  .land_kley_hero__content {
+    width: 89%;
+    padding-inline: 0;
+  }
+
+  .land_kley_site-header {
+    min-height: 6.04vw;
+    align-items: flex-end;
+    gap: 1.4vw;
+    padding-block: 0 1.4vw;
+    background: url("../images/header-line.svg") center bottom / 100% auto no-repeat;
+  }
+
+  .land_kley_site-header__logo {
+    gap: .5vw;
+    font-size: 1.25vw;
+  }
+
+  .land_kley_site-header__logo img {
+    width: 2.16vw;
+    height: auto;
+  }
+
+  .land_kley_site-header__toggle,
+  .land_kley_site-header__close {
+    display: none;
+  }
+
+  .land_kley_site-header__nav {
+    position: static;
+    display: flex;
+    width: auto;
+    min-height: 0;
+    align-items: center;
+    flex-direction: row;
+    gap: 2.64vw;
+    padding: 0;
+    background: none;
+    font-size: 1.11vw;
+    white-space: nowrap;
+  }
+
+  .land_kley_site-header.land_kley_site-header--fixed {
+    padding: 1.4vw 5.5%;
+  }
+
+  .land_kley_site-header--fixed .land_kley_site-header__nav {
+    gap: 1.7vw;
+    font-size: 1.11vw;
+  }
+
+  .land_kley_site-header--fixed .land_kley_site-header__buy {
+    display: inline-flex;
+    min-height: 2.85vw;
+    padding: .55vw 1.39vw;
+    font-size: 1.04vw;
+  }
+
+  .land_kley_hero__content {
+    top: auto;
+    display: block;
+    align-self: start;
+    padding-block: 7.8vw 0;
+  }
+
+  .land_kley_hero__title {
+    max-width: 46.6vw;
+    font-size: 4.17vw;
+    line-height: 1.2;
+  }
+
+  .land_kley_hero__title span {
+    display: block;
+  }
+
+  .land_kley_hero__description {
+    max-width: none;
+    margin: 2.78vw 0 0;
+    font-size: 1.39vw;
+    line-height: 1.35;
+  }
+
+  .land_kley_hero__buy {
+    width: auto;
+    min-height: 2.85vw;
+    margin: 2.64vw 0 0;
+    padding: .55vw 1.39vw;
+    font-size: 1.04vw;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .land_kley_site-header--fixed {
     transition: none;
