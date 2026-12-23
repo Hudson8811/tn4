@@ -692,6 +692,13 @@ a {
     align-self: center;
     padding-block: 40px;
   }
+
+  .land_kley_product__materials-list {
+    min-height: 20px;
+    align-items: center;
+    font-size: min(10px, calc(var(--cube-image) * 0.0266));
+    line-height: 1;
+  }
 }
 
 @media only screen and (1200px < width <= 1365px) {
@@ -739,19 +746,28 @@ a {
     margin: 15px 0 0 -59px;
   }
 
-  .land_kley_product:not(.land_kley_product--beige) .land_kley_product__materials {
+  .land_kley_product:where(:not(.land_kley_product--beige)) .land_kley_product__materials {
     container-type: inline-size;
     --cube-image: min(376px, calc((100cqw - 60px) * 1.4));
     --cube-offset: calc(60px - var(--cube-image) * 0.154);
   }
 
-  .land_kley_product:not(.land_kley_product--beige) .land_kley_product__materials-picture img {
+  .land_kley_product:where(:not(.land_kley_product--beige)) .land_kley_product__materials-picture img {
     bottom: 7px;
     top: auto;
     left: 60px;
     width: var(--cube-image);
     height: auto;
     transform: translate(-15.4%, 37.5%);
+  }
+
+  .land_kley_product--white .land_kley_product__materials {
+    --cube-offset: calc(83px - var(--cube-image) * 0.206);
+  }
+
+  .land_kley_product--white .land_kley_product__materials-picture img {
+    left: 83px;
+    transform: translate(-20.6%, 37.5%);
   }
 
   .land_kley_product--beige .land_kley_product__materials-picture img {
@@ -822,6 +838,10 @@ a {
     --cube-offset: -12cqw;
   }
 
+  .land_kley_product--white .land_kley_product__materials {
+    --cube-offset: calc(76px - var(--cube-image) * 0.206);
+  }
+
   .land_kley_product--beige .land_kley_product__materials-picture {
     inset: 0;
     width: auto;
@@ -837,6 +857,11 @@ a {
     transform: translate(-50%, -36%);
   }
 
+  .land_kley_product--white .land_kley_product__materials-picture img {
+    left: 76px;
+    transform: translate(-20.6%, -36%);
+  }
+
   .land_kley_product__materials p {
     margin-left: 76px;
     font-size: clamp(9px, 3.5cqw, 12px);
@@ -844,7 +869,7 @@ a {
 
   .land_kley_product__materials-list {
     position: absolute;
-    top: calc(72px + 15cqw);
+    top: calc(68px + 15cqw);
     margin-top: 0;
   }
 
@@ -1488,7 +1513,7 @@ a {
 
   .land_kley_product__materials-list {
     order: 2;
-    margin-top: 3px;
+    margin-top: -5px;
   }
 }
 
@@ -1525,6 +1550,10 @@ a {
 
   .land_kley_product--beige .land_kley_product__materials-picture img {
     transform: translateY(-36%);
+  }
+
+  .land_kley_product__materials-list {
+    margin-top: 3px;
   }
 }
 
