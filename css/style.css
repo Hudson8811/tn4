@@ -700,8 +700,8 @@ a {
     background-image: url("../images/hero-wide.webp");
   }
 
-  .land_kley_product__description {
-    font-size: 20px;
+  .land_kley_product__materials p {
+    font-size: 11px;
   }
 }
 
@@ -714,9 +714,24 @@ a {
     font-size: min(3.4vw, 45px);
     line-height: 1.2;
   }
+
+  .land_kley_product__description {
+    font-size: 1.42vw;
+  }
 }
 
 @media (width > 1200px) {
+  .land_kley_products__list {
+    grid-template-rows: repeat(3, max-content) 1fr;
+    row-gap: 0;
+  }
+
+  .land_kley_product {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+  }
+
   .land_kley_product__materials {
     position: relative;
     inset: auto;
@@ -731,10 +746,18 @@ a {
   }
 
   .land_kley_product:not(.land_kley_product--beige) .land_kley_product__materials-picture img {
+    bottom: 7px;
+    top: auto;
     left: 60px;
     width: var(--cube-image);
     height: auto;
-    transform: translate(-15.4%, -36%);
+    transform: translate(-15.4%, 37.5%);
+  }
+
+  .land_kley_product--beige .land_kley_product__materials-picture img {
+    bottom: 7px;
+    top: auto;
+    transform: translateY(37.5%);
   }
 
   .land_kley_product__materials p {
@@ -1002,17 +1025,7 @@ a {
   }
 
   .land_kley_advantages__item {
-    min-height: 68px;
     padding: 8px 0 16px 42px;
-  }
-
-  .land_kley_advantages__item:first-child,
-  .land_kley_advantages__item:nth-child(3) {
-    min-height: 81px;
-  }
-
-  .land_kley_advantages__item:nth-child(4) {
-    min-height: 62px;
   }
 
   .land_kley_advantages__item img {
@@ -1387,11 +1400,7 @@ a {
     content: none;
   }
 
-  .land_kley_advantages__item,
-  .land_kley_advantages__item:first-child,
-  .land_kley_advantages__item:nth-child(3),
-  .land_kley_advantages__item:nth-child(4) {
-    min-height: 0;
+  .land_kley_advantages__item {
     padding: 0 0 0 40px;
   }
 
@@ -1435,6 +1444,10 @@ a {
     max-width: 540px;
   }
 
+  .land_kley_hero__title span {
+    display: block;
+  }
+
   .land_kley_hero__description {
     max-width: 440px;
     margin-top: 24px;
@@ -1454,6 +1467,28 @@ a {
 
   .land_kley_product__materials {
     top: 200px;
+  }
+}
+
+@media (600px < width < 700px), (width > 1200px) {
+  .land_kley_product__materials {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .land_kley_product__materials-picture,
+  .land_kley_product--beige .land_kley_product__materials-picture {
+    position: relative;
+    inset-block: auto;
+    order: 1;
+    flex-shrink: 0;
+    height: 40px;
+    margin-top: 5px;
+  }
+
+  .land_kley_product__materials-list {
+    order: 2;
+    margin-top: 3px;
   }
 }
 
@@ -1478,21 +1513,8 @@ a {
     left: 40px;
   }
 
-}
-
-@media (600px < width < 700px), (width > 1200px) {
-  .land_kley_product__materials {
-    display: flex;
-    flex-direction: column;
-  }
-
   .land_kley_product__materials-picture,
   .land_kley_product--beige .land_kley_product__materials-picture {
-    position: relative;
-    inset-block: auto;
-    order: 1;
-    flex-shrink: 0;
-    height: 40px;
     margin-top: 8px;
   }
 
@@ -1503,11 +1525,6 @@ a {
 
   .land_kley_product--beige .land_kley_product__materials-picture img {
     transform: translateY(-36%);
-  }
-
-  .land_kley_product__materials-list {
-    order: 2;
-    margin-top: 3px;
   }
 }
 
@@ -1778,6 +1795,7 @@ a {
   .land_kley_advantages__list {
     flex: 1;
     align-content: start;
+    row-gap: 6.410257vw;
     margin-top: 7.692308vw;
     padding-bottom: 15.897436vw;
   }
@@ -1790,17 +1808,7 @@ a {
   }
 
   .land_kley_advantages__item {
-    min-height: 17.435898vw;
-    padding: 2.051283vw 0 4.102565vw 10.769231vw;
-  }
-
-  .land_kley_advantages__item:first-child,
-  .land_kley_advantages__item:nth-child(3) {
-    min-height: 20.769231vw;
-  }
-
-  .land_kley_advantages__item:nth-child(4) {
-    min-height: 15.897436vw;
+    padding: 2.051283vw 0 0 10.769231vw;
   }
 
   .land_kley_advantages__item img {
