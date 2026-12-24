@@ -412,7 +412,9 @@ a {
   hyphens: manual;
   margin: 60px 0 0 calc(var(--cube-offset) + var(--cube-image) * var(--cube-start));
   padding: 0;
+  font-family: "Proxima Nova Medium", "Proxima Nova", Arial, sans-serif;
   font-size: calc(var(--cube-image) * 0.0235);
+  font-weight: 500;
   line-height: 11px;
   list-style: none;
 }
@@ -698,6 +700,10 @@ a {
     align-items: center;
     font-size: min(10px, calc(var(--cube-image) * 0.0266));
     line-height: 1;
+  }
+
+  .land_kley_product--beige .land_kley_product__materials-list {
+    font-size: 9px;
   }
 }
 
